@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Custom Cake — Miss Choco Bakers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="brand"><span class="seal">MCB</span> Miss Choco Bakers</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Custom Cake</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html" class="nav-cta">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<section class="section" style="padding-top:56px;">
+  <div class="container" style="max-width:820px;">
+    <div class="section-head" style="margin-bottom:32px;">
+      <span class="eyebrow">Custom cake booking</span>
+      <h2 style="color:var(--cocoa-950)">Design your cake, book your slot</h2>
+      <p style="color:var(--cocoa-600)">Pay a small advance now to lock in your slot. The rest is settled on pickup or delivery.</p>
+    </div>
+
+    <div id="orderFormWrap" class="form-card">
+      <form id="orderForm">
+        <fieldset>
+          <legend>The cake</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cakeType">Cake type</label>
+              <select id="cakeType" required></select>
+            </div>
+            <div class="field">
+              <label>Size</label>
+              <div class="radio-row" style="padding-top:8px;">
+                <label class="radio-chip"><input type="radio" name="size" value="0.5"> 0.5 kg</label>
+                <label class="radio-chip"><input type="radio" name="size" value="1" checked> 1 kg</label>
+                <label class="radio-chip"><input type="radio" name="size" value="1.5"> 1.5 kg</label>
+                <label class="radio-chip"><input type="radio" name="size" value="2"> 2 kg</label>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="flavorNote">Flavour twist (optional)</label>
+              <input type="text" id="flavorNote" placeholder="e.g. less sweet, extra ganache, no nuts">
+            </div>
+            <div class="field full">
+              <label for="cakeMessage">Message on the cake</label>
+              <input type="text" id="cakeMessage" placeholder="e.g. Happy Birthday Riya!" maxlength="40">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pickup or delivery</legend>
+          <div class="radio-row" style="margin-bottom:14px;">
+            <label class="radio-chip"><input type="radio" name="fulfillment" value="pickup" checked> Pickup from store</label>
+            <label class="radio-chip"><input type="radio" name="fulfillment" value="delivery"> Home delivery</label>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="deliveryDate">Date</label>
+              <input type="date" id="deliveryDate" required>
+            </div>
+            <div class="field">
+              <label for="deliverySlot">Time slot</label>
+              <select id="deliverySlot" required></select>
+            </div>
+          </div>
+          <p class="hint">We need at least 24 hours' notice for custom cakes.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="custName">Full name</label>
+              <input type="text" id="custName" required>
+            </div>
+            <div class="field">
+              <label for="custPhone">Phone number</label>
+              <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+            </div>
+            <div class="field full">
+              <label for="custAddress">Delivery address (if applicable)</label>
+              <textarea id="custAddress" rows="2"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="summary-card" style="margin-bottom:22px;">
+          <div class="chit-row"><span>Cake total</span><span id="sumTotal">₹0</span></div>
+          <div class="chit-row"><span>Advance due now (<span id="advPercentLabel"></span>%)</span><span id="sumAdvance">₹0</span></div>
+          <div class="chit-total"><span>Balance on collection</span><span id="sumBalance">₹0</span></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Continue to advance payment</button>
+      </form>
+    </div>
+
+    <div id="bookingConfirm" class="form-card" style="display:none;text-align:center;">
+      <h3 style="color:var(--cocoa-950)">Booking confirmed 🎂</h3>
+      <p style="color:var(--cocoa-600)">Booking ID: <strong id="confId"></strong></p>
+      <p style="color:var(--cocoa-600)">Scheduled for <strong id="confDate"></strong></p>
+      <p style="color:var(--cocoa-600)">Balance due on collection: <strong id="confBalance"></strong></p>
+      <a href="index.html" class="btn btn-dark">Back to home</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Miss Choco Bakers, Lucknow.</span>
+      <span>Oppt. Siya Ram Janki Guest House, Mohan Rd, Budheshwar · 081768 70728</span>
+      <span><a href="terms.html">Terms</a> · <a href="refund-policy.html">Refund Policy</a> · <a href="privacy-policy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="js/config.js"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/payment.js"></script>
+<script src="js/order.js"></script>
+<script>document.getElementById("advPercentLabel").textContent = window.MCB_CONFIG.ADVANCE_PERCENT;</script>
+</body>
+</html>

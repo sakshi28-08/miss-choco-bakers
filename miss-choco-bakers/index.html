@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miss Choco Bakers — Handmade Cakes, Rajajipuram, Lucknow</title>
+<meta name="description" content="Fresh cakes, pastries & custom cake orders from Miss Choco Bakers, Rajajipuram, Lucknow. Order online, pick a slot, pay securely.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="brand"><span class="seal">MCB</span> Miss Choco Bakers</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Custom Cake</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html" class="nav-cta">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Rajajipuram · Lucknow · Since morning, every morning</span>
+      <h1>Cakes worth <em>queuing</em> for, boxed for you instead.</h1>
+      <p class="lede">Handmade cakes, pastries and custom orders from our Rajajipuram kitchen. Pick a bake, choose your slot, pay online — we do the rest.</p>
+      <div class="hero-actions">
+        <a href="menu.html" class="btn btn-primary">Order from the menu</a>
+        <a href="order.html" class="btn btn-ghost">Book a custom cake →</a>
+      </div>
+    </div>
+    <div class="chit">
+      <div class="chit-title">Today's Order Chit</div>
+      <div class="chit-sub">MISS CHOCO BAKERS · #0417</div>
+      <div class="chit-row"><span>Dark Chocolate Truffle, 1kg</span><span>₹650</span></div>
+      <div class="chit-row"><span>Blackforest Pastry ×2</span><span>₹190</span></div>
+      <div class="chit-row"><span>Slot</span><span>4 PM – 7 PM</span></div>
+      <div class="chit-total"><span>Total</span><span>₹840</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How ordering works</span>
+      <h2>From craving to collection in three steps</h2>
+      <p>Whether it's a birthday cake or a box of pastries for the evening, the process is the same.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Pick your bake</h3>
+        <p>Browse the menu for ready items, or build a custom cake with your own size, flavour and message.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Choose a slot</h3>
+        <p>Tell us pickup or delivery, and a time window that suits you. We hold the slot the moment you book it.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Pay & relax</h3>
+        <p>Secure online payment — UPI, cards or netbanking. You'll get a confirmation the moment it clears.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Bestsellers</span>
+      <h2>What Rajajipuram keeps coming back for</h2>
+    </div>
+    <div class="filter-row" id="filterRow" style="display:none"></div>
+    <div class="product-grid" id="bestsellerGrid"></div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="menu.html" class="btn btn-dark">See full menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container hero-grid" style="align-items:center;">
+    <div>
+      <span class="eyebrow">Custom cakes</span>
+      <h2 style="color:var(--cocoa-950)">Tell us the occasion. We'll handle the rest.</h2>
+      <p style="color:var(--cocoa-600)">Choose a cake, size, flavour twist and message — pick a delivery or pickup slot, pay a small advance, and we start baking. Balance is settled on collection.</p>
+      <a href="order.html" class="btn btn-primary">Start a custom order</a>
+    </div>
+    <div class="chit" style="transform:rotate(-1.2deg)">
+      <div class="chit-title">Custom Cake Booking</div>
+      <div class="chit-sub">ADVANCE PAYMENT MODEL</div>
+      <div class="chit-row"><span>Cake total</span><span>₹1,200</span></div>
+      <div class="chit-row"><span>Advance now (50%)</span><span>₹600</span></div>
+      <div class="chit-row"><span>Balance on collection</span><span>₹600</span></div>
+      <div class="chit-total"><span>Slot</span><span>Confirmed</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4 style="font-family:var(--font-display);font-size:1.1rem;color:var(--cream-50);text-transform:none;letter-spacing:0;">Miss Choco Bakers</h4>
+        <p style="color:rgba(251,244,232,.72)">Handmade cakes, pastries and custom orders — baked fresh in Rajajipuram, Lucknow.</p>
+      </div>
+      <div>
+        <h4>Visit or call</h4>
+        <ul>
+          <li>Oppt. Siya Ram Janki Guest House,<br>Mohan Rd, Budheshwar,<br>Lucknow, UP 226017</li>
+          <li>081768 70728</li>
+          <li>Open daily · Closes 10 PM</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="menu.html">Full menu</a></li>
+          <li><a href="order.html">Custom cake booking</a></li>
+          <li><a href="cart.html">Your cart</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Miss Choco Bakers, Lucknow.</span>
+      <span><a href="terms.html">Terms</a> · <a href="refund-policy.html">Refund Policy</a> · <a href="privacy-policy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="js/config.js"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/payment.js"></script>
+<script>
+  initMenu("bestsellerGrid", null, { limit: 4 });
+</script>
+</body>
+</html>

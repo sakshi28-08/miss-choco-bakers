@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Miss Choco Bakers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="brand"><span class="seal">MCB</span> Miss Choco Bakers</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Custom Cake</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html" class="nav-cta">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<section class="section" style="padding-top:56px;">
+  <div class="container hero-grid" style="align-items:start;">
+    <div>
+      <span class="eyebrow">Get in touch</span>
+      <h2 style="color:var(--cocoa-950)">Visit, call, or drop us a note</h2>
+      <p style="color:var(--cocoa-600)">For bulk orders, wedding cakes, or anything outside the usual menu, reach out directly.</p>
+
+      <div class="form-card" style="margin-top:28px;">
+        <p style="margin-bottom:6px;"><strong style="color:var(--cocoa-950)">Address</strong></p>
+        <p style="color:var(--cocoa-600)">Oppt. Siya Ram Janki Guest House, Mohan Rd,<br>Budheshwar, Lucknow, Uttar Pradesh 226017</p>
+        <p style="margin-bottom:6px;"><strong style="color:var(--cocoa-950)">Phone</strong></p>
+        <p style="color:var(--cocoa-600)"><a href="tel:+918176870728">081768 70728</a></p>
+        <p style="margin-bottom:6px;"><strong style="color:var(--cocoa-950)">Hours</strong></p>
+        <p style="color:var(--cocoa-600)">Open daily · Closes 10 PM</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3 style="color:var(--cocoa-950)">Send an enquiry</h3>
+      <form id="enquiryForm">
+        <div class="field">
+          <label for="enqName">Name</label>
+          <input type="text" id="enqName" required>
+        </div>
+        <div class="field">
+          <label for="enqPhone">Phone</label>
+          <input type="tel" id="enqPhone" required pattern="[0-9]{10}">
+        </div>
+        <div class="field">
+          <label for="enqMsg">Message</label>
+          <textarea id="enqMsg" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send enquiry</button>
+      </form>
+      <div id="enqConfirm" style="display:none;text-align:center;margin-top:16px;color:var(--cocoa-600);">
+        Thanks — we'll call you back shortly.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Miss Choco Bakers, Lucknow.</span>
+      <span>Oppt. Siya Ram Janki Guest House, Mohan Rd, Budheshwar · 081768 70728</span>
+      <span><a href="terms.html">Terms</a> · <a href="refund-policy.html">Refund Policy</a> · <a href="privacy-policy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  document.getElementById("enquiryForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const enquiry = {
+      name: document.getElementById("enqName").value,
+      phone: document.getElementById("enqPhone").value,
+      message: document.getElementById("enqMsg").value
+    };
+    const client = getSupabase();
+    if (client) {
+      await client.from("enquiries").insert([enquiry]);
+    } else {
+      console.log("[DEMO MODE] Would insert into `enquiries` table:", enquiry);
+    }
+    document.getElementById("enquiryForm").style.display = "none";
+    document.getElementById("enqConfirm").style.display = "block";
+  });
+</script>
+</body>
+</html>
